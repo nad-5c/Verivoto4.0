@@ -1,0 +1,36 @@
+function evaluarNoticia(texto) {
+  let puntaje = 0;
+  let razones = [];
+
+  // 1. Fuente confiable
+  if (texto.includes("BBC") || texto.includes("ONU") || texto.includes("Gobierno")) {
+    puntaje += 2;
+    razones.push("Proviene de una fuente reconocida");
+  }
+
+  // 2. Lenguaje sospechoso
+  if (texto.includes("URGENTE") || texto.includes("¡¡¡") || texto.includes("SHOCK")) {
+    puntaje -= 2;
+    razones.push("Usa lenguaje alarmista típico de desinformación");
+  }
+
+  // 3. Datos verificables
+  if (texto.match(/\d+/)) {
+    puntaje += 1;
+    razones.push("Incluye datos verificables");
+  }
+
+  // 4. Falta de fuente
+  if (!texto.includes("http")) {
+    puntaje -= 1;
+    razones.push("No incluye fuente");
+  }
+
+  // Resultado final
+  let resultado = "🟡 Dudoso";
+
+  if (puntaje >= 2) resultado = "🟢 Verdadero";
+  if (puntaje <= -1) resultado = "🔴 Falso";
+
+  return { resultado, razones };
+}
